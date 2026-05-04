@@ -1,0 +1,12 @@
+Python est un langage de programmation créé en 1991 par Guido van Rossum.
+Il est utilisé en développement web, data science et intelligence artificielle.
+
+Le machine learning est une branche de l'intelligence artificielle qui permet aux machines d'apprendre à partir de données.
+
+Un réseau de neurones est un modèle inspiré du cerveau humain.
+
+Le deep learning est une sous-catégorie du machine learning.
+
+La classification permet de prédire une catégorie.
+
+La régression permet de prédire une valeur continue.
