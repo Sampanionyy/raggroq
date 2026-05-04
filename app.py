@@ -11,19 +11,11 @@ from ui import (
     inject_styles,
 )
 
-
-# =========================
 # CONFIG PAGE
-# =========================
-
 st.set_page_config(page_title="TypeScript RAG", layout="centered")
 inject_styles()
 
-
-# =========================
 # VALIDATION
-# =========================
-
 if not os.getenv("GROQ_API_KEY"):
     st.error("GROQ_API_KEY introuvable dans le fichier .env")
     st.stop()
@@ -32,11 +24,7 @@ if not os.path.exists(PDF_PATH):
     st.error(f"Fichier `{PDF_PATH}` introuvable dans le dossier courant.")
     st.stop()
 
-
-# =========================
 # CHARGEMENT (mis en cache)
-# =========================
-
 @st.cache_resource(show_spinner=False)
 def init_rag():
     texte = charger_pdf(PDF_PATH)
@@ -49,22 +37,14 @@ placeholder = afficher_loader()
 chunks, embeddings, embed_model = init_rag()
 placeholder.empty()
 
-
-# =========================
 # SESSION STATE
-# =========================
-
 if "messages" not in st.session_state:
     st.session_state.messages = [{"role": "assistant", "content": WELCOME_MESSAGE}]
 
 if "history" not in st.session_state:
     st.session_state.history = []
 
-
-# =========================
 # UI
-# =========================
-
 st.title("Assistant TypeScript")
 st.caption(f"RAG · {len(chunks)} chunks · Groq")
 st.divider()
